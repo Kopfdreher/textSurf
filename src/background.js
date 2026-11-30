@@ -2,6 +2,16 @@ import { FLAG_KEY } from "./utils/keys.js";
 
 const MENU_ID = "textsurf-menu";
 
+let openInBackground = false;
+void chrome.storage.local.get(FLAG_KEY).then((stored) => {
+  openInBackground = Boolean(stored[FLAG_KEY]);
+});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && FLAG_KEY in changes) {
+    openInBackground = Boolean(changes[FLAG_KEY].newValue);
+  }
+});
+
 function luckyUrl(query) {
   return `https://www.google.com/search?q=${encodeURIComponent(query)}&btnI=1`;
 }
@@ -16,13 +26,22 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
-function sendSurfToTab(tabId, selectedText, preview = false) {
+async function sendSurfToTab(tabId, selectedText, preview = false) {
   if (!tabId) return;
-  chrome.tabs.sendMessage(tabId, {
+  const payload = {
     type: "TEXTSURF_SELECTION",
     selectedText: selectedText || "",
     preview,
-  });
+  };
+  try {
+    await chrome.tabs.sendMessage(tabId, payload);
+  } catch {
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      files: ["src/content.js"],
+    });
+    await chrome.tabs.sendMessage(tabId, payload);
+  }
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
@@ -51,14 +70,11 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return;
   }
   const url = direct || luckyUrl(query);
-  void chrome.storage.local
-    .get(FLAG_KEY)
-    .then((stored) =>
-      chrome.tabs.create({
-        url,
-        active: !stored[FLAG_KEY],
-      }),
-    )
+  void chrome.tabs
+    .create({
+      url,
+      active: !openInBackground,
+    })
     .then(() => sendResponse({ ok: true }))
     .catch(() => sendResponse({ ok: false }));
   return true;

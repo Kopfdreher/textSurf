@@ -150,18 +150,14 @@ function withExtraNote(context) {
 
 async function runSurf(selectedText, context) {
   const note = context?.extraNote || "";
-  const entity = await tidyEntity(selectedText, context);
-  const subject = entity || selectedText;
   if (detectMapsIntent(note)) {
-    const url = mapsUrl(subject, note);
+    const entity = await tidyEntity(selectedText, context);
+    const url = mapsUrl(entity || selectedText, note);
     if (!url) throw new Error("Empty maps query");
     await sendMessage({ type: "OPEN_URL", url });
     return;
   }
-  const query = await generateSearchQuery(subject, {
-    ...context,
-    selectedText: subject,
-  });
+  const query = await generateSearchQuery(selectedText, context);
   if (!query) throw new Error("Empty query");
   await sendMessage({ type: "OPEN_URL", query });
 }

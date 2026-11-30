@@ -21,7 +21,7 @@ export default defineManifest({
   version: "1.0.0",
   description:
     "Highlight or hover text, add an optional note, and open a search or Maps tab.",
-  permissions: ["contextMenus", "storage"],
+  permissions: ["activeTab", "scripting", "contextMenus", "storage"],
   icons: {
     16: "icons/icon16.png",
     48: "icons/icon48.png",
@@ -50,10 +50,6 @@ export default defineManifest({
     type: "module",
   },
   content_scripts: [
-    {
-      matches: ["<all_urls>"],
-      js: ["src/content.js"],
-    },
     {
       matches: GOOGLE_SEARCH,
       js: ["src/googleRedirect.js"],
