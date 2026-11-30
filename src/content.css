@@ -98,10 +98,9 @@
 .ts-hl {
   position: fixed;
   z-index: 1;
-  box-sizing: border-box;
-  border: 1px solid rgba(56, 189, 248, 0.9);
-  border-radius: 16px;
-  background: rgba(56, 189, 248, 0.38);
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(56, 189, 248, 0.9);
   pointer-events: none;
   user-select: none;
 }
