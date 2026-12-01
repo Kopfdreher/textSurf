@@ -222,8 +222,9 @@ export function createPill({ onSurf }) {
       const el = document.createElement("div");
       el.className = "ts-hl";
       el.style.left = `${rect.left}px`;
-      el.style.top = `${rect.bottom}px`;
+      el.style.top = `${rect.top}px`;
       el.style.width = `${rect.width}px`;
+      el.style.height = `${rect.height}px`;
       shadowRoot.append(el);
       overlayEls.push(el);
     }
