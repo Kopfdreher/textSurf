@@ -1,4 +1,5 @@
 import { FLAG_KEY } from "./utils/keys.js";
+import contentScript from "./content.js?script";
 
 const MENU_ID = "textsurf-menu";
 
@@ -36,11 +37,15 @@ async function sendSurfToTab(tabId, selectedText, preview = false) {
   try {
     await chrome.tabs.sendMessage(tabId, payload);
   } catch {
-    await chrome.scripting.executeScript({
-      target: { tabId },
-      files: ["src/content.js"],
-    });
-    await chrome.tabs.sendMessage(tabId, payload);
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId },
+        files: [contentScript],
+      });
+      await chrome.tabs.sendMessage(tabId, payload);
+    } catch {
+      // Restricted pages (e.g. chrome://, about:, Web Store) cannot be scripted.
+    }
   }
 }
 
