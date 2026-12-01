@@ -1,16 +1,11 @@
-import { FLAG_KEY } from "./utils/keys.js";
+import { FLAG_KEY, watchLocalFlag } from "./utils/storage.js";
 import contentScript from "./content.js?script";
 
 const MENU_ID = "textsurf-menu";
 
 let openInBackground = false;
-void chrome.storage.local.get(FLAG_KEY).then((stored) => {
-  openInBackground = Boolean(stored[FLAG_KEY]);
-});
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && FLAG_KEY in changes) {
-    openInBackground = Boolean(changes[FLAG_KEY].newValue);
-  }
+watchLocalFlag(FLAG_KEY, (value) => {
+  openInBackground = value;
 });
 
 function luckyUrl(query) {

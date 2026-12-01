@@ -70,8 +70,16 @@ function heuristicTidyEntity(selectedText) {
   return words.join(" ") || String(selectedText).replace(/\s+/g, " ").trim().slice(0, 60);
 }
 
+function isShortSelection(text) {
+  const cleaned = String(text || "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return true;
+  const words = cleaned.split(" ").filter(Boolean);
+  return words.length <= 4 && cleaned.length <= 40;
+}
+
 export async function tidyEntity(selectedText, context) {
   const fallback = heuristicTidyEntity(selectedText);
+  if (isShortSelection(selectedText)) return fallback;
   try {
     const output = await withLanguageModel((session) =>
       session.prompt(
@@ -178,6 +186,7 @@ async function withLanguageModel(run) {
 export async function generateSearchQuery(selectedText, context) {
   const payload = { ...context, selectedText };
   const fallback = fallbackQuery(selectedText, payload);
+  if (isShortSelection(selectedText)) return fallback;
   try {
     const output = await withLanguageModel((session) =>
       session.prompt(

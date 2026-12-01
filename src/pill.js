@@ -1,5 +1,5 @@
 import pillCss from "./content.css?inline";
-import { NOTE_KEY } from "./utils/keys.js";
+import { NOTE_KEY } from "./utils/storage.js";
 
 const HOST_ID = "ts-host";
 const PILL_LABEL = "🌊 surf";

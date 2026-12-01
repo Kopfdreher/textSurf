@@ -1,4 +1,4 @@
-import { FLAG_KEY } from "../utils/keys.js";
+import { FLAG_KEY, setLocalFlag, watchLocalFlag } from "../utils/storage.js";
 
 const COMMAND_ID = "textsurf-run";
 
@@ -18,12 +18,12 @@ function formatShortcut(shortcut) {
     .replaceAll("+", "");
 }
 
-void chrome.storage.local.get(FLAG_KEY).then((stored) => {
-  checkbox.checked = Boolean(stored[FLAG_KEY]);
+watchLocalFlag(FLAG_KEY, (value) => {
+  checkbox.checked = value;
 });
 
 checkbox.addEventListener("change", () => {
-  void chrome.storage.local.set({ [FLAG_KEY]: checkbox.checked });
+  void setLocalFlag(FLAG_KEY, checkbox.checked);
 });
 
 void chrome.commands.getAll().then((commands) => {
