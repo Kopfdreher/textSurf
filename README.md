@@ -2,7 +2,7 @@
 
 Highlight any word, add a note like `spotify` or `kindle`, and jump straight to the page you meant.
 
-**[Add to Chrome](https://chromewebstore.google.com/detail/textsurf/lomniglinjagabpdoebpmdimihadgped)** — this is the official listing.
+**[Add to Chrome](https://chromewebstore.google.com/detail/kpbklieodmpbiionabdbemfahfhhdjnh?utm_source=item-share-cb)** — this is the official listing.
 
 ## Demo
 
